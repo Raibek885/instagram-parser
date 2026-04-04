@@ -15,6 +15,7 @@ from .flattening import flatten_records
 from .parsing import build_post_record
 from .profile_api import is_profile_target, scrape_profile_via_api
 from .utils import dedupe_preserve_order, normalize_input_url, parse_start_date
+from instagram_pipeline.export_utils import save_dataframe_csv
 
 
 LOGGER = logging.getLogger("instagram_scraper")
@@ -73,8 +74,7 @@ def instagram_scraper(
             browser.close()
 
     dataframe = flatten_records(records)
-    output_file.parent.mkdir(parents=True, exist_ok=True)
-    dataframe.to_csv(output_file, index=False)
+    save_dataframe_csv(dataframe, output_file)
     LOGGER.info("Wrote %s rows to %s", len(dataframe), output_file.resolve())
     return dataframe
 

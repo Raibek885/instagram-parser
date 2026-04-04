@@ -15,6 +15,9 @@ Thumbs.db
 .DS_Store
 
 # Local secrets
+.env
+.env.*
+!.env.example
 inputs/cookies.json
 
 # Generated outputs
